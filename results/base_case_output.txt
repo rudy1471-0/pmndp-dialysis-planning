@@ -1,0 +1,130 @@
+==============================================================================
+PMNDP DIALYSIS PLANNING LPP  -  Gaya, Bihar
+==============================================================================
+Blocks: 24   Centres: 4   Patients (R+W): 320 (registered 258, waiting 62)
+f = 2 sessions/week -> 104 sessions/patient/year
+Capacity per machine-shift = 1 x 312 days x eta 0.9 = 280.8 sessions/year
+Shifts per day by centre: [3, 3, 3, 3]   theta = 0.2
+F = Rs 1,63,260/machine/yr   rho = Rs 1,500/session   P = Rs 2,40,000/patient/yr   lambda = Rs 35/km
+PIP capital budget = Rs 41,30,000   (budget row uses Rs 1,63,260 per machine = annualised cost) -> at most 25 new machines
+Assumptions: PIP budget compared as in the problem statement (sum F x m, see basis above); 3 shifts allowed at every
+             centre; technician constraint (7) and night-shift staffing rule dropped (no data).
+Waiting-list penalty: Rs 5,00,000 per waiting patient-year (patients may be left waiting only if serving them costs more)
+Model size: 160 variables, 69 constraints   [MILP + LP relaxation]
+
+------------------------------------------------------------------------------
+SOLVER STATUS: OPTIMAL   (MILP - whole numbers)
+------------------------------------------------------------------------------
+
+OPTIMAL OBJECTIVE  Z = Rs 7,51,67,820 per year  (751.68 lakh)
+  Capital (F x m)                    Rs 40,81,500
+  PPP sessions (state)             Rs 4,39,92,000
+  Patient travel burden            Rs 1,79,74,320
+  Peritoneal dialysis                Rs 91,20,000
+  Waiting-list penalty                       Rs 0
+  Cost to the state (cap+PPP+PD) = Rs 5,71,93,500
+  LP relaxation bound = Rs 7,47,03,751  (cost of whole numbers: 0.62%)
+  New machines = 25; annualised capital Rs 40,81,500 vs PIP budget Rs 41,30,000; one-time purchase value of these machines = Rs 2,12,50,000
+  Waiting-list patients left unserved = 0
+
+DECISION VARIABLES - CENTRES
+Centre                   m_j new  total  space   z(s1)   z(s2)   z(s3)  HD pts  sessions  capacity   util
+---------------------------------------------------------------------------------------------------------
+DH/ANMMCH Gaya Town           10     20     20      20      20      20     162    16,848    16,848   100%
+SDH Sherghati                  5      5      5       5       5       5      40     4,160     4,212    99%
+SDH Tekari                     5      5      5       5       5       5      40     4,160     4,212    99%
+SDH Neem Chak Bathani          5      5      5       5       5       5      40     4,160     4,212    99%
+  units: m, z = machines; HD pts = patients/year; sessions per year
+
+DECISION VARIABLES - BLOCKS  (patients; h_ij = haemodialysis at centre j, d_i = home PD)
+ # Block               R+W    h_i1    h_i2    h_i3    h_i4    d_i  PD max  unmet  nearest used km
+-------------------------------------------------------------------------------------------------
+ 1 Amas                  8       0       7       0       0      1     1.6      0  12
+ 2 Atri                  6       0       0       0       5      1     1.2      0  16
+ 3 Banke Bazar          10       0       8       0       0      2       2      0  26
+ 4 Barachatti           10       8       0       0       0      2       2      0  44
+ 5 Belaganj             16      13       0       0       0      3     3.2      0  20
+ 6 Bodh Gaya            17      14       0       0       0      3     3.4      0  14
+ 7 Dobhi                11       9       0       0       0      2     2.2      0  34
+ 8 Dumaria              10       0       8       0       0      2       2      0  42
+ 9 Fatehpur             17      14       0       0       0      3     3.4      0  36
+10 Gaya Town            47      47       0       0       0      0     9.4      0  2
+11 Guraru               10       0       0       8       0      2       2      0  18
+12 Gurua                14      12       0       0       0      2     2.8      0  30
+13 Imamganj             14       0      12       0       0      2     2.8      0  30
+14 Khizirsarai          13       0       0       0      12      1     2.6      0  14
+15 Konch                15       0       0      13       0      2       3      0  14
+16 Manpur               11      11       0       0       0      0     2.2      0  6
+17 Mohanpur             15      12       0       0       0      3       3      0  26
+18 Muhra                 7       0       0       0       7      0     1.4      0  12
+19 Neem Chak Bathani     7       0       0       0       7      0     1.4      0  2
+20 Paraiya               7       6       0       0       0      1     1.4      0  18
+21 Sherghati            11       4       5       0       0      2     2.2      0  34, 2
+22 Tan Kuppa             9       8       0       0       0      1     1.8      0  28
+23 Tikari               19       0       0      19       0      0     3.8      0  2
+24 Wazirganj            16       4       0       0       9      3     3.2      0  24, 24
+-------------------------------------------------------------------------------------------------
+   TOTAL               320     162      40      40      40     38
+
+CONSTRAINTS  (LHS includes constants; slack = RHS - LHS for <=)
+Name      Group                        LHS sense         RHS       slack  status    shadow price
+--------------------------------------------------------------------------------------------------------
+COV[1]    1 Coverage                     8   =             8           0  equality  336,315.56
+COV[2]    1 Coverage                     6   =             6           0  equality  234,395.56
+COV[3]    1 Coverage                    10   =            10           0  equality  387,275.56
+COV[4]    1 Coverage                    10   =            10           0  equality  336,315.56
+COV[5]    1 Coverage                    16   =            16           0  equality  248,955.56
+COV[6]    1 Coverage                    17   =            17           0  equality  227,115.56
+COV[7]    1 Coverage                    11   =            11           0  equality  299,915.56
+COV[8]    1 Coverage                    10   =            10           0  equality  445,515.56
+COV[9]    1 Coverage                    17   =            17           0  equality  307,195.56
+COV[10]   1 Coverage                    47   =            47           0  equality  183,435.56
+COV[11]   1 Coverage                    10   =            10           0  equality  254,560.00
+COV[12]   1 Coverage                    14   =            14           0  equality  285,355.56
+COV[13]   1 Coverage                    14   =            14           0  equality  401,835.56
+COV[14]   1 Coverage                    13   =            13           0  equality  227,115.56
+COV[15]   1 Coverage                    15   =            15           0  equality  240,000.00
+COV[16]   1 Coverage                    11   =            11           0  equality  197,995.56
+COV[17]   1 Coverage                    15   =            15           0  equality  270,795.56
+COV[18]   1 Coverage                     7   =             7           0  equality  219,835.56
+COV[19]   1 Coverage                     7   =             7           0  equality  183,435.56
+COV[20]   1 Coverage                     7   =             7           0  equality  241,675.56
+COV[21]   1 Coverage                    11   =            11           0  equality  299,915.56
+COV[22]   1 Coverage                     9   =             9           0  equality  278,075.56
+COV[23]   1 Coverage                    19   =            19           0  equality  196,320.00
+COV[24]   1 Coverage                    16   =            16           0  equality  263,515.56
+CAP[1]    2 Session capacity             0  <=             0           0  BINDING   -193.80
+CAP[2]    2 Session capacity           -52  <=             0          52  slack     -1,313.80
+CAP[3]    2 Session capacity           -52  <=             0          52  slack     -317.69
+CAP[4]    2 Session capacity           -52  <=             0          52  slack     -193.80
+MCH[1,1]  3 Machine count               10  <=            10           0  BINDING   -54,420.00
+MCH[1,2]  3 Machine count               10  <=            10           0  BINDING   -54,420.00
+MCH[1,3]  3 Machine count               10  <=            10           0  BINDING   -54,420.00
+MCH[2,1]  3 Machine count                0  <=             0           0  BINDING   -368,916.00
+MCH[2,2]  3 Machine count                0  <=             0           0  BINDING   -368,916.00
+MCH[2,3]  3 Machine count                0  <=             0           0  BINDING   -368,916.00
+MCH[3,1]  3 Machine count                0  <=             0           0  BINDING   -89,208.00
+MCH[3,2]  3 Machine count                0  <=             0           0  BINDING   -89,208.00
+MCH[3,3]  3 Machine count                0  <=             0           0  BINDING   -89,208.00
+MCH[4,1]  3 Machine count                0  <=             0           0  BINDING   -54,420.00
+MCH[4,2]  3 Machine count                0  <=             0           0  BINDING   -54,420.00
+MCH[4,3]  3 Machine count                0  <=             0           0  BINDING   -54,420.00
+SPC[1]    4 Space / RO                  20  <=            20           0  BINDING   0.00
+SPC[2]    4 Space / RO                   5  <=             5           0  BINDING   -943,488.00
+SPC[3]    4 Space / RO                   5  <=             5           0  BINDING   -104,364.00
+SPC[4]    4 Space / RO                   5  <=             5           0  BINDING   0.00
+PD[3]     5 PD eligibility               2  <=             2           0  BINDING   -147,275.56
+PD[4]     5 PD eligibility               2  <=             2           0  BINDING   -96,315.56
+PD[8]     5 PD eligibility               2  <=             2           0  BINDING   -205,515.56
+PD[11]    5 PD eligibility               2  <=             2           0  BINDING   -14,560.00
+PD[17]    5 PD eligibility               3  <=             3           0  BINDING   -30,795.56
+BUD       8 Budget               4,081,500  <=     4,130,000      48,500  slack     0.00
+  (19 non-binding machine-count / PD rows hidden; use --show-all to list them)
+  shadow price (from the LP relaxation) = change in Z (Rs/yr) per +1 unit of RHS; for PD rows a negative value is the saving per extra PD-eligible patient
+
+DISTANCE RULE (6), limit 50 km, mode = strict
+  No patient is assigned to a centre beyond the limit.
+
+VERIFICATION (independent re-evaluation of the returned solution)
+  Recomputed objective: Rs 7,51,67,820
+  PASSED - bounds, all constraints, integrality and objective value check out (tolerance 1e-6).

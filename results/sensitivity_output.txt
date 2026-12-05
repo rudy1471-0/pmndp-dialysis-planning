@@ -1,0 +1,26 @@
+==============================================================================
+SENSITIVITY / WHAT-IF  (MILP, distance mode = strict; one change at a time)
+==============================================================================
+Scenario                   status      Z (Rs lakh)  new m  PD pts unserved  dZ vs base
+--------------------------------------------------------------------------------------
+BASE CASE                  OPTIMAL          751.68     25      38        0     +0.00 L
+theta = 0 (no PD)          OPTIMAL          846.55     25       0       38    +94.87 L
+theta = 0.1                OPTIMAL          791.22     25      21       17    +39.54 L
+theta = 0.3                OPTIMAL          739.15     24      46        0    -12.53 L
+theta = 0.4                OPTIMAL          731.38     22      63        0    -20.30 L
+eta = 0.8 (20% down)       OPTIMAL          786.09     25      56       12    +34.41 L
+eta = 1.0 (no downtime)    OPTIMAL          739.86     23      24        0    -11.82 L
+f = 3 sessions/week        INFEASIBLE            -      -       -        -           -
+2 shifts (no night)        INFEASIBLE            -      -       -        -           -
+space limit +5 each        OPTIMAL          737.74     25      39        0    -13.94 L
+space limit -2 each        OPTIMAL          880.55     17      56       47   +128.87 L
+budget x 0.5               INFEASIBLE            -      -       -        -           -
+budget x 1.5               OPTIMAL          751.68     25      38        0     +0.00 L
+budget = Rs 45 L (table)   OPTIMAL          751.68     25      38        0     +0.00 L
+waitlist penalty Rs 0      OPTIMAL          593.32     18      33       62   -158.36 L
+waitlist penalty Rs 2 L    OPTIMAL          714.79     21      25       46    -36.89 L
+waitlist penalty Rs 10 L   OPTIMAL          751.68     25      38        0     +0.00 L
+no penalty (force '=')     OPTIMAL          751.68     25      38        0     +0.00 L
+PPP rate rho = 1,000       OPTIMAL          605.04     25      38        0   -146.64 L
+PD cost P = 4,00,000       OPTIMAL          808.58     25      32        6    +56.90 L
+  Z includes the waiting-list penalty when one is active. 'unserved' = waiting patients left waiting.

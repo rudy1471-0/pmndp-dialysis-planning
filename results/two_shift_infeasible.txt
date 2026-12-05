@@ -1,0 +1,32 @@
+==============================================================================
+PMNDP DIALYSIS PLANNING LPP  -  Gaya, Bihar
+==============================================================================
+Blocks: 24   Centres: 4   Patients (R+W): 320 (registered 258, waiting 62)
+f = 2 sessions/week -> 104 sessions/patient/year
+Capacity per machine-shift = 1 x 312 days x eta 0.9 = 280.8 sessions/year
+Shifts per day by centre: [2, 2, 2, 2]   theta = 0.2
+F = Rs 1,63,260/machine/yr   rho = Rs 1,500/session   P = Rs 2,40,000/patient/yr   lambda = Rs 35/km
+PIP capital budget = Rs 41,30,000   (budget row uses Rs 1,63,260 per machine = annualised cost) -> at most 25 new machines
+Assumptions: PIP budget compared as in the problem statement (sum F x m, see basis above); 3 shifts allowed at every
+             centre; technician constraint (7) and night-shift staffing rule dropped (no data).
+Waiting-list penalty: Rs 5,00,000 per waiting patient-year (patients may be left waiting only if serving them costs more)
+Model size: 156 variables, 65 constraints   [MILP + LP relaxation]
+
+------------------------------------------------------------------------------
+SOLVER STATUS: INFEASIBLE
+------------------------------------------------------------------------------
+  Solver message: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+  No plan satisfies every constraint with these inputs, so no optimum is reported.
+
+------------------------------------------------------------------------------
+INFEASIBILITY DIAGNOSTIC  (NOT a solution of the model - it measures the gap)
+------------------------------------------------------------------------------
+  Minimum unserved patients under these inputs: 75 of 320
+  Best achievable: 35 machines in use -> 189 HD patients, plus 56 on PD (theta cap)
+  Even with the full PD share, 256 patients need haemodialysis = about 47.4 machines at 5.4 patients/machine.
+  SPC[1]  DH/ANMMCH Gaya Town: existing + m <= space limit       BINDING
+  SPC[2]  SDH Sherghati: existing + m <= space limit             BINDING
+  SPC[3]  SDH Tekari: existing + m <= space limit                BINDING
+  SPC[4]  SDH Neem Chak Bathani: existing + m <= space limit     BINDING
+  BUD     sum F x m <= PIP capital budget                        slack
+  Unserved by block (one of several equally small allocations): Amas 3, Atri 5, Banke Bazar 1, Belaganj 13, Bodh Gaya 5, Khizirsarai 11, Manpur 9, Tan Kuppa 8, Tikari 16, Wazirganj 4

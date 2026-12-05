@@ -1,0 +1,266 @@
+{
+  "district": "Gaya, Bihar",
+  "blocks": [
+    "Amas",
+    "Atri",
+    "Banke Bazar",
+    "Barachatti",
+    "Belaganj",
+    "Bodh Gaya",
+    "Dobhi",
+    "Dumaria",
+    "Fatehpur",
+    "Gaya Town",
+    "Guraru",
+    "Gurua",
+    "Imamganj",
+    "Khizirsarai",
+    "Konch",
+    "Manpur",
+    "Mohanpur",
+    "Muhra",
+    "Neem Chak Bathani",
+    "Paraiya",
+    "Sherghati",
+    "Tan Kuppa",
+    "Tikari",
+    "Wazirganj"
+  ],
+  "R": [
+    6,
+    5,
+    8,
+    8,
+    13,
+    14,
+    9,
+    8,
+    14,
+    38,
+    8,
+    11,
+    11,
+    10,
+    12,
+    9,
+    12,
+    6,
+    6,
+    6,
+    9,
+    7,
+    15,
+    13
+  ],
+  "W": [
+    2,
+    1,
+    2,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    9,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    1,
+    1,
+    1,
+    2,
+    2,
+    4,
+    3
+  ],
+  "centres": [
+    "DH/ANMMCH Gaya Town",
+    "SDH Sherghati",
+    "SDH Tekari",
+    "SDH Neem Chak Bathani"
+  ],
+  "distance_km": [
+    [
+      48,
+      12,
+      52,
+      82
+    ],
+    [
+      28,
+      62,
+      44,
+      16
+    ],
+    [
+      62,
+      26,
+      66,
+      98
+    ],
+    [
+      44,
+      36,
+      68,
+      68
+    ],
+    [
+      20,
+      54,
+      22,
+      28
+    ],
+    [
+      14,
+      32,
+      38,
+      48
+    ],
+    [
+      34,
+      28,
+      58,
+      58
+    ],
+    [
+      76,
+      42,
+      80,
+      110
+    ],
+    [
+      36,
+      66,
+      60,
+      42
+    ],
+    [
+      2,
+      34,
+      26,
+      36
+    ],
+    [
+      24,
+      28,
+      18,
+      56
+    ],
+    [
+      30,
+      18,
+      32,
+      64
+    ],
+    [
+      64,
+      30,
+      68,
+      98
+    ],
+    [
+      22,
+      56,
+      32,
+      14
+    ],
+    [
+      28,
+      42,
+      14,
+      48
+    ],
+    [
+      6,
+      38,
+      30,
+      32
+    ],
+    [
+      26,
+      42,
+      50,
+      44
+    ],
+    [
+      34,
+      68,
+      48,
+      12
+    ],
+    [
+      38,
+      72,
+      52,
+      2
+    ],
+    [
+      18,
+      32,
+      22,
+      50
+    ],
+    [
+      34,
+      2,
+      38,
+      68
+    ],
+    [
+      28,
+      52,
+      52,
+      38
+    ],
+    [
+      26,
+      38,
+      2,
+      44
+    ],
+    [
+      24,
+      56,
+      48,
+      24
+    ]
+  ],
+  "existing_machines": [
+    10,
+    0,
+    0,
+    0
+  ],
+  "space_limit_total_machines": [
+    20,
+    5,
+    5,
+    5
+  ],
+  "shifts_per_day": [
+    3,
+    3,
+    3,
+    3
+  ],
+  "sessions_per_machine_shift_per_day": 1,
+  "working_days_per_year": 312,
+  "availability_eta": 0.9,
+  "weeks_per_year": 52,
+  "f_sessions_per_week": 2,
+  "theta_pd_eligible": 0.2,
+  "F_annualised_capital_per_machine": 163260,
+  "F_budget_cost_per_machine": null,
+  "upfront_capital_per_machine": 850000,
+  "rho_ppp_rate_per_session": 1500,
+  "P_pd_cost_per_patient_year": 240000,
+  "lambda_travel_cost_per_km": 35,
+  "pip_capital_budget": 4130000,
+  "distance_limit_km": 50,
+  "waitlist_penalty_per_patient": 500000
+}
